@@ -1,0 +1,10 @@
+{
+  "client_id": "https://app.example.com/oauth/client.json",
+  "jwks": {"keys": [
+    {"kty": "EC", "crv": "P-256", "x": "x-sample", "y": "y-sample", "d": "redacted"},
+    {"kty": "oct", "k": "redacted"},
+    {"kty": "RSA", "n": "n-sample", "e": "e-sample", "p": "redacted", "q": "redacted", "dp": "redacted", "dq": "redacted", "qi": "redacted"},
+    {"kty": "EC", "crv": "P-256", "x": "x-sample", "y": "y-sample"}
+  ]},
+  "jwks_uri": "https://app.example.com/oauth/jwks.json"
+}

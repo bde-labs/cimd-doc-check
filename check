@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+U=https://app.example.com/oauth/client.json
+for f in clean secret auth_methods private_key auth_props warn bad_types bad_input no_client_id; do
+  python3 -B -m cimd_doc_check --url $U --fetched-from $U samples/$f.json >/dev/null 2>&1
+  code=$?
+  case $f in
+    clean|warn) exp=0 ;;
+    bad_input) exp=2 ;;
+    *) exp=1 ;;
+  esac
+  [ "$code" -eq "$exp" ] || { echo "expected exit $exp for samples/$f.json, got $code"; fail=1; }
+done
+python3 -B -m cimd_doc_check --strict --url $U --fetched-from $U samples/warn.json >/dev/null 2>&1
+[ $? -eq 1 ] || { echo "expected exit 1 for --strict on samples/warn.json"; fail=1; }
+python3 -B -m cimd_doc_check --bogus >/dev/null 2>&1
+[ $? -eq 2 ] || { echo "expected exit 2 for --bogus"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail
