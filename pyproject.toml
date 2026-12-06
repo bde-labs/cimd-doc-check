@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cimd-doc-check"
+version = "0.1.0"
+description = "Offline linter for OAuth Client ID Metadata Documents (draft-ietf-oauth-client-id-metadata-document-03) checking URLs, identity, and keys."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["oauth", "cimd", "client-id-metadata", "jwks", "security", "linter", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+cimd-doc-check = "cimd_doc_check.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/cimd-doc-check"
+Repository = "https://github.com/bde-labs/cimd-doc-check"
+Issues = "https://github.com/bde-labs/cimd-doc-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["cimd_doc_check*"]
