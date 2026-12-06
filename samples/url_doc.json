@@ -1,0 +1,4 @@
+{
+  "client_id": "http://user@127.0.0.1/a/../b?x=1#f",
+  "client_name": "Example Client"
+}

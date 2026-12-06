@@ -1,0 +1,7 @@
+{
+  "client_id": 5,
+  "token_endpoint_auth_method": ["none"],
+  "token_endpoint_auth_methods_supported": "none",
+  "jwks": [],
+  "jwks_uri": null
+}
