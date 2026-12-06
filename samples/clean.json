@@ -1,0 +1,10 @@
+{
+  "client_id": "https://app.example.com/oauth/client.json",
+  "client_name": "Example Client",
+  "client_uri": "https://www.example.org/about",
+  "redirect_uris": ["http://127.0.0.1:53682/callback", "http://[::1]:8080/callback", "https://app.example.com/callback"],
+  "grant_types": ["authorization_code"],
+  "response_types": ["code"],
+  "token_endpoint_auth_methods_supported": ["private_key_jwt", "none"],
+  "jwks": {"keys": [{"kty": "EC", "crv": "P-256", "kid": "k1", "x": "x-sample", "y": "y-sample"}]}
+}

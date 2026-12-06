@@ -1,0 +1,5 @@
+{
+  "client_id": "https://app.example.com/oauth/client.json",
+  "token_endpoint_auth_method": "private_key_jwt",
+  "token_endpoint_auth_methods_supported": ["none"]
+}
